@@ -6,6 +6,7 @@
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Version](https://img.shields.io/badge/Release-v1.2.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
 [![Crates.io](https://img.shields.io/crates/v/pakem?style=for-the-badge&logo=rust&color=e05d44)](https://crates.io/crates/pakem)
+[![Docs.rs](https://img.shields.io/docsrs/pakem?style=for-the-badge&logo=docs.rs&color=38bdf8)](https://docs.rs/pakem)
 [![CLI](https://img.shields.io/badge/CLI-canting%20v1.1.1-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
 [![Axum](https://img.shields.io/badge/Engine-Axum%200.8-3B82F6?style=for-the-badge&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
 [![Tokio](https://img.shields.io/badge/Runtime-Tokio%20Async-06B6D4?style=for-the-badge&logo=tokio&logoColor=white)](https://tokio.rs)
@@ -15,7 +16,7 @@
 
 **Pakem** adalah *batteries-included fullstack web framework* modern untuk bahasa **Rust**, terinspirasi dari keanggunan filosofi *Convention over Configuration* (**Pakem**) ala **Laravel**. Menenun mahakarya perangkat lunak dengan ketelitian **Canting** dan kecepatan komputasi ekstrem tanpa *Garbage Collector*.
 
-[📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-tolok-ukur-performa-jujur-reproducible) • [Quickstart](#-panduan-cepat-quickstart)
+[📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [📚 Docs.rs API](https://docs.rs/pakem) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-tolok-ukur-performa-jujur-reproducible) • [Quickstart](#-panduan-cepat-quickstart)
 
 ---
 
@@ -48,14 +49,17 @@
 
 Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling melengkapi:
 
-| Repositori / Crate | Status | Deskripsi |
-| :--- | :---: | :--- |
-| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework) | `v1.0.0` | **Core Framework Monorepo**: Engine HTTP, Unified `Request`, Blade View Engine, Fluent ORM, Security, Session, dan Queue System. |
-| [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem) | `v1.0.0` | **Official Starter Skeleton**: Template boilerplate aplikasi yang di-clone otomatis saat menjalankan `canting new <nama_project>`. |
-| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs) | `v1.0.0` | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id). |
-| [🛠️ **canting**](https://crates.io/crates/canting) | `v1.0.0` | **Artisan CLI Toolchain**: Perintah terminal sang pengrajin (`canting new`, `canting make:*`, `canting migrate`, `canting serve`). |
-| [🔮 **pakem_macros**](https://crates.io/crates/pakem_macros) | `v1.0.0` | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]` untuk model ORM dan `#[pakem_form]` untuk validasi form deklaratif. |
-| [⚡ **pakem-live**](https://github.com/pakem-rs/framework/tree/master/pakem-live) | `v1.0.0` | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming (`< 1ms`) ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
+| Repositori / Crate | Versi | Dokumentasi | Deskripsi |
+| :--- | :---: | :---: | :--- |
+| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework) | `v1.2.1` | [docs.rs/pakem](https://docs.rs/pakem) | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler. |
+| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm) | `v0.1.2` | [docs.rs/pakem-orm](https://docs.rs/pakem-orm) | **Standalone Async ORM**: Eloquent-style ORM dengan typed columns, native pool execution, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL). |
+| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive) | `v1.1.0` | [docs.rs/pakem-derive](https://docs.rs/pakem-derive) | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif. |
+| [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade) | `v1.0.5` | [docs.rs/pakem-blade](https://docs.rs/pakem-blade) | **Pure Native Blade Engine**: Template engine Rust berkecepatan tinggi tanpa runtime eksternal. |
+| [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia. |
+| [🛠️ **canting**](https://crates.io/crates/canting) | `v1.1.1` | [crates.io/crates/canting](https://crates.io/crates/canting) | **Artisan CLI Toolchain**: Perintah scaffolding, migrasi, cloner (`clone:*`), dan server runner (`canting serve`). |
+| [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`. |
+| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live) | `0.1.x` | — | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
+| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id). |
 
 ---
 
