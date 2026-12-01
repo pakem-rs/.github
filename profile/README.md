@@ -58,7 +58,7 @@ Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling m
 | [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia. |
 | [🛠️ **canting**](https://crates.io/crates/canting) | `v1.1.1` | [crates.io/crates/canting](https://crates.io/crates/canting) | **Artisan CLI Toolchain**: Perintah scaffolding, migrasi, cloner (`clone:*`), dan server runner (`canting serve`). |
 | [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`. |
-| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live) | `0.1.x` | — | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
+| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live) | `v1.0.5` | — | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
 | [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id). |
 
 ---
