@@ -1,7 +1,8 @@
 <div align="center">
 
 # 🎨 Pakem Framework
-### *Look like Laravel, Run at Rust Speed.*
+
+### _Look like Laravel, Run at Rust Speed._
 
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Version](https://img.shields.io/badge/Release-v1.2.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
@@ -14,7 +15,7 @@
 
 <br/>
 
-**Pakem** adalah *batteries-included fullstack web framework* modern untuk bahasa **Rust**, terinspirasi dari keanggunan filosofi *Convention over Configuration* (**Pakem**) ala **Laravel**. Menenun mahakarya perangkat lunak dengan ketelitian **Canting** dan kecepatan komputasi ekstrem tanpa *Garbage Collector*.
+**Pakem** adalah _batteries-included fullstack web framework_ modern untuk bahasa **Rust**, terinspirasi dari keanggunan filosofi _Convention over Configuration_ (**Pakem**) ala **Laravel**. Menenun mahakarya perangkat lunak dengan ketelitian **Canting** dan kecepatan komputasi ekstrem tanpa _Garbage Collector_.
 
 [📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [📚 Docs.rs API](https://docs.rs/pakem) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-tolok-ukur-performa-jujur-reproducible) • [Quickstart](#-panduan-cepat-quickstart)
 
@@ -49,23 +50,24 @@
 
 Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling melengkapi:
 
-| Repositori / Crate | Versi | Dokumentasi | Deskripsi |
-| :--- | :---: | :---: | :--- |
-| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework) | `v1.2.1` | [docs.rs/pakem](https://docs.rs/pakem) | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler. |
-| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm) | `v0.1.2` | [docs.rs/pakem-orm](https://docs.rs/pakem-orm) | **Standalone Async ORM**: Eloquent-style ORM dengan typed columns, native pool execution, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL). |
-| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive) | `v1.1.0` | [docs.rs/pakem-derive](https://docs.rs/pakem-derive) | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif. |
-| [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade) | `v1.0.5` | [docs.rs/pakem-blade](https://docs.rs/pakem-blade) | **Pure Native Blade Engine**: Template engine Rust berkecepatan tinggi tanpa runtime eksternal. |
-| [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia. |
-| [🛠️ **canting**](https://crates.io/crates/canting) | `v1.1.1` | [crates.io/crates/canting](https://crates.io/crates/canting) | **Artisan CLI Toolchain**: Perintah scaffolding, migrasi, cloner (`clone:*`), dan server runner (`canting serve`). |
-| [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`. |
-| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live) | `v1.0.5` | — | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
-| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs) | `1.x` | [pakem.my.id](https://pakem.my.id) | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id). |
+| Repositori / Crate                                                     |  Versi   |                          Dokumentasi                           | Deskripsi                                                                                                                                   |
+| :--------------------------------------------------------------------- | :------: | :------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.2.1` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler.                               |
+| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.1.2` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Eloquent-style ORM dengan typed columns, native pool execution, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL).  |
+| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.1.0` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif.                                   |
+| [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade)             | `v1.0.5` |       [docs.rs/pakem-blade](https://docs.rs/pakem-blade)       | **Pure Native Blade Engine**: Template engine Rust berkecepatan tinggi tanpa runtime eksternal.                                             |
+| [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia.                                         |
+| [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.1.1` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Artisan CLI Toolchain**: Perintah scaffolding, migrasi, cloner (`clone:*`), dan server runner (`canting serve`).                          |
+| [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem)             |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`.                                            |
+| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live)            | `v1.0.5` |                               —                                | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming ala Livewire dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`). |
+| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs)               |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id).                                       |
 
 ---
 
 ## 💻 Keindahan Sintaksis Controller
 
 ### Controller Halaman Web
+
 ```rust
 use pakem::prelude::*;
 
@@ -86,6 +88,7 @@ pub async fn index(req: Request) -> impl IntoResponse {
 ```
 
 ### Controller RESTful API
+
 ```rust
 pub async fn api_users(req: Request) -> PakemResult {
     req.authorize("users.view")?; // Proteksi RBAC 1-baris otomatis HTTP 403 jika tidak berhak
@@ -123,24 +126,26 @@ Server lokal Anda langsung aktif dan siap dibuka di:
 Seluruh angka di bawah diukur langsung menggunakan kode terbuka di repositori masing-masing (tanpa angka sintetis/estimasi).
 
 ### 1. Web Framework (`the-benchmarker/web-frameworks` Spec)
+
 Endpoint: `GET /`, `GET /user/{id}`, `POST /user` pada port `3000` (`--release`, `c=64`, `5s/endpoint`, `err=0`).
 
-| Framework / Mode | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 Latency | p99 Latency |
-| :--- | ---: | ---: | ---: | :---: | :---: |
-| **Axum 0.8 (Raw)** | **115,157.8** | **105,237.2** | **108,919.1** | 0.53–0.58 ms | 1.03–1.21 ms |
-| **Pakem 1.2.0 (Minimal / `.without_default_middleware()`)** | **107,015.4** | **103,960.3** | **104,663.0** | 0.57–0.59 ms | 1.11–1.14 ms |
-| **Pakem 1.2.0 (Full-Stack Default)** | 10,358.9 | 12,326.8 | 12,131.3 | 5.08–5.48 ms | 10.14–17.05 ms |
+| Framework / Mode                                            | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 Latency  |  p99 Latency   |
+| :---------------------------------------------------------- | ------------: | -------------------: | -----------------: | :----------: | :------------: |
+| **Axum 0.8 (Raw)**                                          | **115,157.8** |        **105,237.2** |      **108,919.1** | 0.53–0.58 ms |  1.03–1.21 ms  |
+| **Pakem 1.2.0 (Minimal / `.without_default_middleware()`)** | **107,015.4** |        **103,960.3** |      **104,663.0** | 0.57–0.59 ms |  1.11–1.14 ms  |
+| **Pakem 1.2.0 (Full-Stack Default)**                        |      10,358.9 |             12,326.8 |           12,131.3 | 5.08–5.48 ms | 10.14–17.05 ms |
 
 > Metodologi & cara reproduksi: [pakem-rs/framework/.github/BENCHMARKS.md](https://github.com/pakem-rs/framework/blob/1.x/.github/BENCHMARKS.md)
 
 ### 2. ORM (`pakem-orm` vs `sqlx` vs `sea-orm` vs `diesel-async`)
-Benchmark Criterion (`0.5`) *apples-to-apples* pada SQLite in-memory (`1.000` baris awal):
 
-| Skenario | `sqlx_raw` | `pakem_orm_native` | `sea_orm` | `diesel_async` |
-| :--- | ---: | ---: | ---: | ---: |
-| **`SELECT` filter + order + `LIMIT 50`** | 211.74 µs | **154.71 µs** | 177.52 µs | **132.24 µs** |
-| **`SELECT` semua `1.000` baris** | 2.37 ms | **1.37 ms** | 1.49 ms | **0.90 ms** |
-| **`INSERT` 1 baris (`save` / `insert`)** | 41.31 µs | **46.49 µs** | 85.49 µs | **18.47 µs** |
+Benchmark Criterion (`0.5`) _apples-to-apples_ pada SQLite in-memory (`1.000` baris awal):
+
+| Skenario                                 | `sqlx_raw` | `pakem_orm_native` | `sea_orm` | `diesel_async` |
+| :--------------------------------------- | ---------: | -----------------: | --------: | -------------: |
+| **`SELECT` filter + order + `LIMIT 50`** |  211.74 µs |      **154.71 µs** | 177.52 µs |  **132.24 µs** |
+| **`SELECT` semua `1.000` baris**         |    2.37 ms |        **1.37 ms** |   1.49 ms |    **0.90 ms** |
+| **`INSERT` 1 baris (`save` / `insert`)** |   41.31 µs |       **46.49 µs** |  85.49 µs |   **18.47 µs** |
 
 > Metodologi lengkap & catatan produksi (PostgreSQL, MySQL, MSSQL): [pakem-rs/pakem-orm/.github/BENCHMARKS.md](https://github.com/pakem-rs/pakem-orm/blob/0.1.x/.github/BENCHMARKS.md)
 
@@ -153,13 +158,13 @@ Kami menyambut antusiasme pengembang di seluruh dunia untuk mewujudkan ekosistem
 - 📖 **Baca Dokumentasi:** Pelajari seluruh modul di [Portal Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id).
 - 🐛 **Temukan bug atau punya ide fitur?** Buka [Issue](https://github.com/pakem-rs/framework/issues) di repositori terkait.
 - 💡 **Ingin berkontribusi kode?** Buka **Pull Request** pada repositori [pakem-rs/framework](https://github.com/pakem-rs/framework) atau [pakem-rs/docs](https://github.com/pakem-rs/docs).
-- ⭐ **Dukung kami:** Berikan bintang (*star*) pada repositori organisasi pakem-rs agar semakin banyak developer merasakan keindahan Pakem!
+- ⭐ **Dukung kami:** Berikan bintang (_star_) pada repositori organisasi pakem-rs agar semakin banyak developer merasakan keindahan Pakem!
 
 ---
 
 <div align="center">
 
-Dibuat dengan dedikasi dan cinta ❤️ oleh **Slamet Sugandi** dan seluruh **Pakem Framework Core Team & Contributors**.
+Dibuat dengan dedikasi dan cinta ❤️ oleh seluruh **Pakem Framework Core Team & Contributors**.
 
 <sub>Copyright &copy; 2026 Pakem Ecosystem. Dirilis di bawah lisensi terbuka [MIT](LICENSE).</sub>
 
