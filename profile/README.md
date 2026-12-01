@@ -3,11 +3,11 @@
 # 🎨 Pakem Framework
 ### *Look like Laravel, Run at Rust Speed.*
 
-[![Rust](https://img.shields.io/badge/Rust-2021%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Version](https://img.shields.io/badge/Release-v1.0.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
+[![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Version](https://img.shields.io/badge/Release-v1.2.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
 [![Crates.io](https://img.shields.io/crates/v/pakem?style=for-the-badge&logo=rust&color=e05d44)](https://crates.io/crates/pakem)
-[![CLI](https://img.shields.io/badge/CLI-canting-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
-[![Axum](https://img.shields.io/badge/Engine-Axum%200.7-3B82F6?style=for-the-badge&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
+[![CLI](https://img.shields.io/badge/CLI-canting%20v1.1.1-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
+[![Axum](https://img.shields.io/badge/Engine-Axum%200.8-3B82F6?style=for-the-badge&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
 [![Tokio](https://img.shields.io/badge/Runtime-Tokio%20Async-06B6D4?style=for-the-badge&logo=tokio&logoColor=white)](https://tokio.rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
@@ -15,7 +15,7 @@
 
 **Pakem** adalah *batteries-included fullstack web framework* modern untuk bahasa **Rust**, terinspirasi dari keanggunan filosofi *Convention over Configuration* (**Pakem**) ala **Laravel**. Menenun mahakarya perangkat lunak dengan ketelitian **Canting** dan kecepatan komputasi ekstrem tanpa *Garbage Collector*.
 
-[📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-keunggulan-tolok-ukur-performa) • [Quickstart](#-panduan-cepat-quickstart)
+[📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-tolok-ukur-performa-jujur-reproducible) • [Quickstart](#-panduan-cepat-quickstart)
 
 ---
 
@@ -29,7 +29,7 @@
   <tr>
     <td width="33%" align="center">
       <h3>⚡ 1. Fast (Rust Speed)</h3>
-      <p>Dibangun di atas Tokio Async Runtime dan Axum Engine. <i>Zero-cost abstractions</i>, tanpa Garbage Collector, memori minimal (~15MB RAM), Throughput 118.000+ RPS, dan latensi sub-milidetik.</p>
+      <p>Dibangun di atas Tokio Async Runtime dan Axum 0.8. <i>Zero-cost abstractions</i>, tanpa Garbage Collector, hingga <b>107.000+ RPS</b> (mode minimal, 93–99% Axum polos) &amp; <b>10.3k–12.3k RPS</b> (full-stack security &amp; session).</p>
     </td>
     <td width="33%" align="center">
       <h3>🎨 2. Beauty (Laravel Elegance)</h3>
@@ -114,25 +114,31 @@ Server lokal Anda langsung aktif dan siap dibuka di:
 
 ---
 
-## 📊 Keunggulan Tolok Ukur Performa
+## 📊 Tolok Ukur Performa Jujur (Reproducible)
 
-```
-  Throughput Permintaan JSON API (wrk -t8 -c128)
-  ┌─────────────────────────────────────────────────────────┐
-  │ Pakem (Rust)      ████████████████████ 118.420 RPS      │
-  │ Go / Gin          ████████████████     96.850 RPS       │
-  │ Node / Express    ████                  22.310 RPS      │
-  │ PHP / Laravel     ███                   18.940 RPS      │
-  └─────────────────────────────────────────────────────────┘
+Seluruh angka di bawah diukur langsung menggunakan kode terbuka di repositori masing-masing (tanpa angka sintetis/estimasi).
 
-  Konsumsi Memori Server Saat Beban Puncak (10k Koneksi)
-  ┌─────────────────────────────────────────────────────────┐
-  │ Pakem (Rust)      38 MB (Sangat Hemat)                  │
-  │ Go / Gin          48 MB                                 │
-  │ Node.js           245 MB                                │
-  │ PHP Octane        395 MB                                │
-  └─────────────────────────────────────────────────────────┘
-```
+### 1. Web Framework (`the-benchmarker/web-frameworks` Spec)
+Endpoint: `GET /`, `GET /user/{id}`, `POST /user` pada port `3000` (`--release`, `c=64`, `5s/endpoint`, `err=0`).
+
+| Framework / Mode | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 Latency | p99 Latency |
+| :--- | ---: | ---: | ---: | :---: | :---: |
+| **Axum 0.8 (Raw)** | **115,157.8** | **105,237.2** | **108,919.1** | 0.53–0.58 ms | 1.03–1.21 ms |
+| **Pakem 1.2.0 (Minimal / `.without_default_middleware()`)** | **107,015.4** | **103,960.3** | **104,663.0** | 0.57–0.59 ms | 1.11–1.14 ms |
+| **Pakem 1.2.0 (Full-Stack Default)** | 10,358.9 | 12,326.8 | 12,131.3 | 5.08–5.48 ms | 10.14–17.05 ms |
+
+> Metodologi & cara reproduksi: [pakem-rs/framework/.github/BENCHMARKS.md](https://github.com/pakem-rs/framework/blob/1.x/.github/BENCHMARKS.md)
+
+### 2. ORM (`pakem-orm` vs `sqlx` vs `sea-orm` vs `diesel-async`)
+Benchmark Criterion (`0.5`) *apples-to-apples* pada SQLite in-memory (`1.000` baris awal):
+
+| Skenario | `sqlx_raw` | `pakem_orm_native` | `sea_orm` | `diesel_async` |
+| :--- | ---: | ---: | ---: | ---: |
+| **`SELECT` filter + order + `LIMIT 50`** | 211.74 µs | **154.71 µs** | 177.52 µs | **132.24 µs** |
+| **`SELECT` semua `1.000` baris** | 2.37 ms | **1.37 ms** | 1.49 ms | **0.90 ms** |
+| **`INSERT` 1 baris (`save` / `insert`)** | 41.31 µs | **46.49 µs** | 85.49 µs | **18.47 µs** |
+
+> Metodologi lengkap & catatan produksi (PostgreSQL, MySQL, MSSQL): [pakem-rs/pakem-orm/.github/BENCHMARKS.md](https://github.com/pakem-rs/pakem-orm/blob/0.1.x/.github/BENCHMARKS.md)
 
 ---
 
