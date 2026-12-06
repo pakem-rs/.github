@@ -5,10 +5,10 @@
 ### _Productivity · Performance · Safety · Simplicity — Built Native in Rust._
 
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Version](https://img.shields.io/badge/Release-v1.2.1-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
+[![Version](https://img.shields.io/badge/Release-v1.3.1-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
 [![Crates.io](https://img.shields.io/crates/v/pakem?style=for-the-badge&logo=rust&color=e05d44)](https://crates.io/crates/pakem)
 [![Docs.rs](https://img.shields.io/docsrs/pakem?style=for-the-badge&logo=docs.rs&color=38bdf8)](https://docs.rs/pakem)
-[![CLI](https://img.shields.io/badge/CLI-canting%20v1.1.1-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
+[![CLI](https://img.shields.io/badge/CLI-canting%20v1.2.0-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
 [![Axum](https://img.shields.io/badge/Engine-Axum%200.8-3B82F6?style=for-the-badge&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
 [![Tokio](https://img.shields.io/badge/Runtime-Tokio%20Async-06B6D4?style=for-the-badge&logo=tokio&logoColor=white)](https://tokio.rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
@@ -35,7 +35,7 @@
     </td>
     <td width="25%" align="center">
       <h3>⚡ 2. Performance</h3>
-      <p>Optimasi berbasis benchmark: <i>compile-time SQL</i>, cache cerdas, AST template rendering efisien, hingga <b>124.000+ RPS</b> (<code>serve_minimal</code>) &amp; zero-overhead ORM.</p>
+      <p>Optimasi berbasis benchmark: <i>compile-time SQL</i>, cache cerdas, AST template rendering efisien, <b>95–101% performa Axum raw</b> (<code>serve_minimal</code>) &amp; <b>36.000+ RPS</b> Full-Stack Default.</p>
     </td>
     <td width="25%" align="center">
       <h3>🛡️ 3. Safety</h3>
@@ -56,14 +56,14 @@ Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling m
 
 | Repositori / Crate                                                     |  Versi   |                          Dokumentasi                           | Deskripsi                                                                                                                                   |
 | :--------------------------------------------------------------------- | :------: | :------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.2.1` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler.                               |
-| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.1.2` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Native Rust async ORM dengan typed columns, native pool execution, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL). |
-| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.1.0` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif.                                   |
-| [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade)             | `v1.1.1` |       [docs.rs/pakem-blade](https://docs.rs/pakem-blade)       | **Pure Native Blade Engine**: Template engine AST Rust berkecepatan tinggi tanpa runtime eksternal.                                         |
+| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.3.1` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler.                               |
+| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.2.0` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Native Rust async ORM dengan typed columns, `pg-fast` PostgreSQL async, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL). |
+| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.1.1` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif.                                   |
+| [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade)             | `v1.2.0` |       [docs.rs/pakem-blade](https://docs.rs/pakem-blade)       | **Pure Native Blade Engine**: Template engine AST Rust berkecepatan tinggi dengan `@fragment`, modular features, dan zero-runtime eksternal. |
 | [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia.                                         |
-| [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.1.1` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Canting CLI Toolchain**: Alat sang pengrajin untuk scaffolding, migrasi, cloner (`clone:*`), dan server runner (`canting serve`).         |
+| [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.2.0` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Canting CLI Toolchain**: Alat sang pengrajin untuk scaffolding, migrasi, cloner (`clone:db`, `clone:api`), dan server runner (`canting serve`). |
 | [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem)             |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`.                                            |
-| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live)            | `v1.0.5` |                               —                                | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming native Rust dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`).  |
+| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live)            | `v1.0.6` |                               —                                | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming native Rust dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`).  |
 | [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs)               |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id).                                       |
 
 ---
@@ -133,11 +133,11 @@ Seluruh angka di bawah diukur langsung menggunakan kode terbuka di repositori ma
 
 Endpoint: `GET /`, `GET /user/{id}`, `POST /user` pada port `3000` (`--release`, `c=64`, `5s/endpoint`, `err=0`).
 
-| Framework / Mode                                            | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 Latency  |  p99 Latency   |
-| :---------------------------------------------------------- | ------------: | -------------------: | -----------------: | :----------: | :------------: |
-| **Axum 0.8 (Raw)**                                          | **122,484.1** |        **116,699.7** |      **122,391.7** | 0.50–0.53 ms |  0.94–1.02 ms  |
-| **Pakem 1.2.1 (`Router::serve_minimal()`)**                 | **124,648.8** |        **118,617.5** |      **124,441.6** | 0.49–0.52 ms |  0.94–1.03 ms  |
-| **Pakem 1.2.1 (Full-Stack Default)**                        |      10,358.9 |             12,326.8 |           12,131.3 | 5.08–5.48 ms | 10.14–17.05 ms |
+| Framework / Mode                                            | `GET /` (RPS) | `GET /user/42` (RPS) | `POST /user` (RPS) | p50 Latency  |  p99 Latency  |
+| :---------------------------------------------------------- | ------------: | -------------------: | -----------------: | :----------: | :-----------: |
+| **Axum 0.8 (Raw)**                                          |  **72,127.6** |         **67,413.8** |       **70,955.3** | 0.85–0.91 ms | 1.67–1.82 ms  |
+| **Pakem 1.3.1 (`Router::serve_minimal()`)**                 |  **68,445.8** |         **64,799.8** |       **72,061.6** | 0.86–0.93 ms | 1.59–2.13 ms  |
+| **Pakem 1.3.1 (Full-Stack Default)**                        |  **36,394.5** |         **35,600.3** |       **36,419.6** | 1.71–1.75 ms | 3.37–3.54 ms  |
 
 > Metodologi & cara reproduksi: [pakem-rs/framework/.github/BENCHMARKS.md](https://github.com/pakem-rs/framework/blob/1.x/.github/BENCHMARKS.md)
 
