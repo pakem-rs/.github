@@ -75,18 +75,19 @@ Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling m
 ```rust
 use pakem::prelude::*;
 
-pub async fn index(req: Request) -> impl IntoResponse {
+pub async fn index(req: Request) -> PakemResult {
+    let user = req.user_or_fail()?;
     let users = User::query(req.db())
         .where_eq("is_active", true)
         .order_by("created_at", "DESC")
         .get()
-        .await
-        .unwrap_or_default();
+        .await?;
 
-    View::make("dashboard.index")
+    req.view("dashboard.index")
         .with("title", "Dashboard — Pakem Framework")
+        .with("user", user)
         .with("users", users)
-        .render(req)
+        .render()
         .await
 }
 ```
