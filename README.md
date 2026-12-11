@@ -5,7 +5,7 @@
 ### _Productivity · Performance · Safety · Simplicity — Built Native in Rust._
 
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Version](https://img.shields.io/badge/Release-v1.3.1-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
+[![Version](https://img.shields.io/badge/Release-v1.6.5-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
 [![Crates.io](https://img.shields.io/crates/v/pakem?style=for-the-badge&logo=rust&color=e05d44)](https://crates.io/crates/pakem)
 [![Docs.rs](https://img.shields.io/docsrs/pakem?style=for-the-badge&logo=docs.rs&color=38bdf8)](https://docs.rs/pakem)
 [![CLI](https://img.shields.io/badge/CLI-canting%20v1.2.0-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
@@ -56,9 +56,9 @@ Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling m
 
 | Repositori / Crate                                                     |  Versi   |                          Dokumentasi                           | Deskripsi                                                                                                                                   |
 | :--------------------------------------------------------------------- | :------: | :------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.3.1` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request`, Security, Session, Mail, Queue, dan Scheduler.                               |
-| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.2.0` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Native Rust async ORM dengan typed columns, `pg-fast` PostgreSQL async, dan multi-DB (PostgreSQL, MySQL, SQLite, MSSQL). |
-| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.1.1` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]`, typed columns, dan validasi form deklaratif.                                   |
+| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.6.5` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), Unified `Request` (termasuk `req.image`), Media Helpers (`sniff_mime`, `data_url`, `strip_ole_header`), Security, Session, Mail, Queue, dan Scheduler. |
+| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.5.4` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Full Native Pool (`MySqlPool`, `PgPool`, `SqlitePool`, `pg-fast`, pure-Rust `tiberius` MSSQL), typed columns (`cast`), `#[pakem(lazy)]` BLOB, `DB::raw`/`exec`/`proc`, `TableQueryBuilder` (`or_where_*`, `where_date`, `TOP(n)`), & T-SQL (`with_cte`, `outer_apply_sub`, `string_agg`). |
+| [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.3.3` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: Macro `#[derive(PakemModel)]` dengan dekoder lenient (`MySqlRow`, `PgRow`/`FromTokioPgField`, `SqliteRow`, `FromMssqlRow`), `#[pakem(lazy)]`, typed columns, dan validasi form deklaratif. |
 | [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade)             | `v1.2.0` |       [docs.rs/pakem-blade](https://docs.rs/pakem-blade)       | **Pure Native Blade Engine**: Template engine AST Rust berkecepatan tinggi dengan `@fragment`, modular features, dan zero-runtime eksternal. |
 | [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia.                                         |
 | [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.2.0` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Canting CLI Toolchain**: Alat sang pengrajin untuk scaffolding, migrasi, cloner (`clone:db`, `clone:api`), dan server runner (`canting serve`). |
@@ -144,15 +144,16 @@ Endpoint: `GET /`, `GET /user/{id}`, `POST /user` pada port `3000` (`--release`,
 
 ### 2. ORM (`pakem-orm` vs `sqlx` vs `sea-orm` vs `diesel-async`)
 
-Benchmark Criterion (`0.5`) _apples-to-apples_ pada SQLite in-memory (`1.000` baris awal):
+Benchmark Criterion (`0.5`) _apples-to-apples_ pada SQLite in-memory (`1.000` baris awal, `pakem-orm` Full Native Pool):
 
 | Skenario                                 | `sqlx_raw` | `pakem_orm_native` | `sea_orm` | `diesel_async` |
 | :--------------------------------------- | ---------: | -----------------: | --------: | -------------: |
-| **`SELECT` filter + order + `LIMIT 50`** |  211.74 µs |      **154.71 µs** | 177.52 µs |  **132.24 µs** |
-| **`SELECT` semua `1.000` baris**         |    2.37 ms |        **1.37 ms** |   1.49 ms |    **0.90 ms** |
-| **`INSERT` 1 baris (`save` / `insert`)** |   41.31 µs |       **46.49 µs** |  85.49 µs |   **18.47 µs** |
+| **`SELECT` 1 baris by PK (`id = 42`)**   |   70.81 µs | **64.43 µs** (`46.43 µs` QB) | 72.43 µs | **26.32 µs** |
+| **`SELECT` filter + order + `LIMIT 50`** |  266.87 µs |      **227.59 µs** | 233.29 µs |  **167.05 µs** |
+| **`SELECT` semua `1.000` baris**         |   2.614 ms |        **1.869 ms** |  1.890 ms |    **1.301 ms** |
+| **`INSERT` 1 baris (`save` / `insert`)** |   66.13 µs |       **78.07 µs** | 148.96 µs |   **25.46 µs** |
 
-> Metodologi lengkap & catatan produksi (PostgreSQL, MySQL, MSSQL): [pakem-rs/pakem-orm/.github/BENCHMARKS.md](https://github.com/pakem-rs/pakem-orm/blob/0.1.x/.github/BENCHMARKS.md)
+> Metodologi lengkap & catatan produksi (PostgreSQL, MySQL, MSSQL): [pakem-rs/pakem-orm/.github/BENCHMARKS.md](https://github.com/pakem-rs/pakem-orm/blob/0.x/.github/BENCHMARKS.md)
 
 ---
 
