@@ -2,22 +2,22 @@
 
 # 🎨 Pakem Framework
 
-### _Productivity · Performance · Safety · Simplicity — Built Native in Rust._
+### _Konvensi Sederhana, Kecepatan Native Rust, Aman untuk Era AI._
 
-[![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Version](https://img.shields.io/badge/Release-v1.11.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B%20(2024%20Edition)-DEA584?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Version](https://img.shields.io/badge/Release-v1.12.0-6366F1?style=for-the-badge)](https://github.com/pakem-rs/framework/releases)
 [![Crates.io](https://img.shields.io/crates/v/pakem?style=for-the-badge&logo=rust&color=e05d44)](https://crates.io/crates/pakem)
 [![Docs.rs](https://img.shields.io/docsrs/pakem?style=for-the-badge&logo=docs.rs&color=38bdf8)](https://docs.rs/pakem)
-[![CLI](https://img.shields.io/badge/CLI-canting%20v1.6.0-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
+[![CLI](https://img.shields.io/badge/CLI-canting%20v1.8.0-ec4899?style=for-the-badge&logo=rust)](https://crates.io/crates/canting)
 [![Axum](https://img.shields.io/badge/Engine-Axum%200.8-3B82F6?style=for-the-badge&logo=tokio&logoColor=white)](https://github.com/tokio-rs/axum)
 [![Tokio](https://img.shields.io/badge/Runtime-Tokio%20Async-06B6D4?style=for-the-badge&logo=tokio&logoColor=white)](https://tokio.rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
 <br/>
 
-**Pakem** adalah _native Rust fullstack web framework_ yang dibangun di atas **Tokio** dan **Axum 0.8**. Mengadopsi filosofi produktivitas tinggi dan menyelesaikannya dengan desain **native Rust** yang kokoh (*Convention over Configuration* / **Pakem**), serta dilengkapi **Canting** sebagai alat sang pengrajin untuk mengekspresikan mahakarya perangkat lunak secara presisi.
+**Pakem** adalah _native Rust full-stack web framework_ yang dibangun di atas **Tokio** dan **Axum 0.8** untuk operasional on-premise maupun cloud di Indonesia dan Asia Tenggara. Berpegang pada konvensi yang konsisten (**Pakem**), keamanan memori Rust, dukungan langsung SQL Server/SQLite/PostgreSQL/MySQL, serta perangkat **Canting** yang ramah pemula dan era AI.
 
-[📖 Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id) • [📚 Docs.rs API](https://docs.rs/pakem) • [Ekosistem](#-ekosistem-resmi-pakem-rs) • [Tolok Ukur](#-tolok-ukur-performa-jujur-reproducible) • [Quickstart](#-panduan-cepat-quickstart)
+[📖 Dokumentasi ID (pakem.my.id)](https://pakem.my.id) • [🌐 English Docs](https://pakem.my.id/en/) • [🛡️ Stabilitas & Keamanan](https://pakem.my.id/stabilitas_dan_keamanan) • [🏥 Showcase Nyata](https://pakem.my.id/showcase_dan_kontribusi) • [📚 Docs.rs API](https://docs.rs/pakem)
 
 ---
 
@@ -56,15 +56,15 @@ Organisasi **pakem-rs** mengelola suite pustaka modular independen yang saling m
 
 | Repositori / Crate                                                     |  Versi   |                          Dokumentasi                           | Deskripsi                                                                                                                                   |
 | :--------------------------------------------------------------------- | :------: | :------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------ |
-| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.11.0` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), `Ctx`/`Reply`, `#[controller]`, `UserId` ketat, Error Boundary + `X-Request-Id`, Streaming `Upload`, `#[view_composer]`, `Application::verify_views()`, `pakem::manifest` (`build_manifest_with_views`), opt-in `pakem::flow`, `pakem::helpers`, `pakem::jawa`, & Security. |
-| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.7.0` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Full Native Pool (`Sqlite`, `Postgres`, `pg-fast`, `MySQL`, pure-Rust `tiberius` MSSQL), `TxScope` savepoint hooks, `PivotSync` lintas-DB, `agg_counts`, `AutoSlug` UTF-8 safe, `Search`, & `pakem_sequences`. |
+| [🚀 **pakem-rs/framework**](https://github.com/pakem-rs/framework)     | `v1.12.0` |             [docs.rs/pakem](https://docs.rs/pakem)             | **Core Framework**: Engine HTTP (Axum 0.8), `Ctx`/`Reply`, `#[controller]`, `UserId` ketat, Error Boundary + `X-Request-Id`, Streaming `Upload` (`pakem::storage` magic-bytes & limit 413), `#[view_composer]`, `Application::verify_views()`, `pakem::manifest`, opt-in `pakem::flow`, `pakem::testing`, & [STABILITY.md](https://github.com/pakem-rs/framework/blob/1.x/STABILITY.md). |
+| [🗄️ **pakem-rs/pakem-orm**](https://github.com/pakem-rs/pakem-orm)     | `v0.8.0` |         [docs.rs/pakem-orm](https://docs.rs/pakem-orm)         | **Standalone Async ORM**: Full Native Pool (`Sqlite`, `Postgres`, `pg-fast`, `MySQL`, pure-Rust `tiberius` MSSQL), `TxScope` savepoint hooks, `PivotSync` lintas-DB, `agg_counts`, `AutoSlug` UTF-8 safe, `Search`, & `pakem_sequences`. |
 | [🔮 **pakem-derive**](https://crates.io/crates/pakem-derive)           | `v1.6.0` |      [docs.rs/pakem-derive](https://docs.rs/pakem-derive)      | **Procedural Macros Engine**: `#[derive(PakemModel)]`, `#[controller]`, `strict-auth` + `#[public]`, `#[request]` (`Upload` & `model`), `#[filter]`, `#[derive(Resource)]`, `#[service]`, `#[transactional]`, `#[audit]`, `#[view_composer]`, & feature `manifest`. |
 | [🎭 **pakem-blade**](https://crates.io/crates/pakem-blade)             | `v1.5.0` |       [docs.rs/pakem-blade](https://docs.rs/pakem-blade)       | **Pure Native Blade Engine**: Template engine AST Rust (`.blade.rs` / `.blade` / `.html`), zero-copy Arena AST Component Slots (`<x-...>`, `<x-slot:...>`, `@props`), 3-color DFS Analyzer (`SafeIncludeRoot`), `Diagnostic`/`SourceSpan`, `meta`/`register_component_slot!` (`manifest`), `SafeHtml` anti-XSS (`sanitize`). |
 | [🇮🇩 **indonesian-script**](https://crates.io/crates/indonesian-script) | `v0.1.2` | [docs.rs/indonesian-script](https://docs.rs/indonesian-script) | **Indonesian Script Runtime**: Compiler/interpreter bahasa skrip logika bisnis berbahasa Indonesia.                                         |
-| [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.6.0` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Canting CLI Toolchain**: Alat sang pengrajin untuk `canting new` (`target/` ~1,26 GB), `canting manifest`, `canting lint` (`L001`–`L017`), `canting check`, `number:seed`, `env:sync`, cloner (`clone:db`, `clone:api`), dan `canting serve`. |
+| [🛠️ **canting**](https://crates.io/crates/canting)                     | `v1.8.0` |  [crates.io/crates/canting](https://crates.io/crates/canting)  | **Canting CLI Toolchain**: `canting new`, `canting doctor --strict`, `canting manifest --context --with-stability --with-doctor`, `canting mcp`, `canting lint` (`L001`–`L017`), `canting check`, `env:sync`, cloner (`clone:db`, `clone:api`), & `canting serve`. |
 | [📦 **pakem-rs/pakem**](https://github.com/pakem-rs/pakem)             |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Official Starter Skeleton**: Template boilerplate aplikasi untuk `canting new <nama_project>`.                                            |
-| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live)            | `v1.0.6` |                               —                                | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming native Rust dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`).  |
-| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs)               |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Portal Dokumentasi Resmi**: Dokumentasi interaktif VitePress di [pakem.my.id](https://pakem.my.id).                                       |
+| [⚡ **pakem-live**](https://github.com/pakem-rs/pakem-live)            | `v1.0.5` |                               —                                | **Server-Driven Reactive UI**: Interaktivitas realtime WebSocket streaming native Rust dengan Tri-Dialect (`kilat:*`, `live:*`, `wire:*`).  |
+| [🎨 **pakem-rs/docs**](https://github.com/pakem-rs/docs)               |  `1.x`   |               [pakem.my.id](https://pakem.my.id)               | **Portal Dokumentasi Bilingual**: Dokumentasi interaktif VitePress (`/id/` utama + `/en/` paralel) di [pakem.my.id](https://pakem.my.id).   |
 
 ---
 
@@ -161,7 +161,8 @@ Benchmark Criterion (`0.5`) _apples-to-apples_ pada SQLite in-memory (`1.000` ba
 
 Kami menyambut antusiasme pengembang di seluruh dunia untuk mewujudkan ekosistem web backend paling menyenangkan dan tercepat.
 
-- 📖 **Baca Dokumentasi:** Pelajari seluruh modul di [Portal Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id).
+- 📖 **Baca Dokumentasi:** Pelajari seluruh modul (ID & EN) di [Portal Dokumentasi Resmi (pakem.my.id)](https://pakem.my.id).
+- 🛡️ **Kebijakan Stabilitas, Keamanan & Kontribusi:** Baca [STABILITY.md](https://github.com/pakem-rs/framework/blob/1.x/STABILITY.md), [SECURITY.md](https://github.com/pakem-rs/framework/blob/1.x/SECURITY.md), dan [CONTRIBUTING.md](https://github.com/pakem-rs/framework/blob/1.x/CONTRIBUTING.md) *(dilarang commit `.env`, dump DB, atau data sensitif RS/koperasi)*.
 - 🐛 **Temukan bug atau punya ide fitur?** Buka [Issue](https://github.com/pakem-rs/framework/issues) di repositori terkait.
 - 💡 **Ingin berkontribusi kode?** Buka **Pull Request** pada repositori [pakem-rs/framework](https://github.com/pakem-rs/framework) atau [pakem-rs/docs](https://github.com/pakem-rs/docs).
 - ⭐ **Dukung kami:** Berikan bintang (_star_) pada repositori organisasi pakem-rs agar semakin banyak developer merasakan keindahan Pakem!
